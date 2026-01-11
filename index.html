@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小工具</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>小工具</h1>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li class="nav-item active" data-tab="calendar">
+                        <span class="nav-icon">📅</span>
+                        <span class="nav-text">待办事项日历</span>
+                    </li>
+                    <li class="nav-item" data-tab="statistics">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-text">待办事项统计</span>
+                    </li>
+                    <li class="nav-item" data-tab="food-decider">
+                        <span class="nav-icon">🍽️</span>
+                        <span class="nav-text">今天吃什么</span>
+                    </li>
+                    <li class="nav-item" data-tab="json-tool">
+                        <span class="nav-icon">📋</span>
+                        <span class="nav-text">JSON 处理</span>
+                    </li>
+                    <li class="nav-item" data-tab="timestamp-tool">
+                        <span class="nav-icon">⏰</span>
+                        <span class="nav-text">时间戳处理</span>
+                    </li>
+                    <li class="nav-item" data-tab="markdown-editor">
+                        <span class="nav-icon">📝</span>
+                        <span class="nav-text">Markdown 编辑器</span>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部工具栏 -->
+            <header class="toolbar">
+                <!-- 工具栏内容将根据当前tab动态生成 -->
+            </header>
+
+            <!-- 日历tab内容 -->
+            <div id="calendar" class="tab-content active">
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <div class="calendar-header-top">
+                            <h2 id="currentMonth"></h2>
+                            <div class="calendar-header-actions">
+                                <button id="prevMonth" class="control-btn">‹</button>
+                                <button id="nextMonth" class="control-btn">›</button>
+                                <button id="todayBtn" class="today-btn">今天</button>
+                                <button id="clearData" class="today-btn" style="margin-left: 10px;">清除数据</button>
+                                <button class="calendar-btn">日历</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="calendar-grid">
+                        <div class="weekdays">
+                            <div class="weekday">周日</div>
+                            <div class="weekday">周一</div>
+                            <div class="weekday">周二</div>
+                            <div class="weekday">周三</div>
+                            <div class="weekday">周四</div>
+                            <div class="weekday">周五</div>
+                            <div class="weekday">周六</div>
+                        </div>
+                        <div class="days" id="daysGrid"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 统计tab内容 -->
+            <div id="statistics" class="tab-content">
+                <div class="statistics-container">
+                    <div class="statistics-header-actions">
+                        <button id="todayBtnStat" class="today-btn">今天</button>
+                        <button id="clearDataStat" class="today-btn" style="margin-left: 10px;">清除数据</button>
+                    </div>
+                    <h2>事项统计</h2>
+                    <div class="statistics-header">
+                        <div class="stat-card" id="todayCard" style="cursor: pointer;">
+                            <div class="stat-number" id="todayEvents">0</div>
+                            <div class="stat-label">今日事项</div>
+                        </div>
+                        <div class="stat-card" id="totalCard" style="cursor: pointer;">
+                            <div class="stat-number" id="totalEvents">0</div>
+                            <div class="stat-label">总事项</div>
+                        </div>
+                    </div>
+                    <div class="events-list">
+                        <h3 id="eventsTitle">所有事项</h3>
+                        <div id="eventsContainer"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 今天吃什么tab内容 -->
+            <div id="food-decider" class="tab-content">
+                <div class="food-decider-container">
+                    <header class="food-header">
+                        <h2>美食转盘决策器</h2>
+                        <p>不知道吃什么？让转盘帮你决定！</p>
+                    </header>
+                    
+                    <div class="food-main">
+                        <div class="food-wheel-section">
+                            <div class="wheel-container">
+                                <div class="wheel" id="foodWheel">
+                                    <div class="wheel-inner">
+                                        <div class="wheel-sectors" id="wheelSectors"></div>
+                                        <div class="wheel-center">
+                                            <div class="wheel-center-text">转</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="wheel-pointer"></div>
+                            </div>
+                            
+                            <div class="result" id="result">
+                                <p>今天吃</p>
+                                <h3 id="foodResult">面条</h3>
+                            </div>
+                            
+                            <div class="wheel-controls">
+                                <button id="startBtn" class="food-btn primary">开始转动</button>
+                                <button id="resetBtn" class="food-btn secondary">重置</button>
+                            </div>
+                        </div>
+                        
+                        <div class="food-history">
+                            <div class="history-header">
+                                <h3>历史记录</h3>
+                                <button id="clearHistoryBtn" class="clear-history-btn">清除记录</button>
+                            </div>
+                            <div id="historyList" class="history-list">
+                                <!-- 初始历史记录为空，将由JavaScript动态生成 -->
+                                <div class="empty-history">暂无历史记录</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="food-options">
+                        <h3>选项管理</h3>
+                        <div class="option-input-group">
+                            <input type="text" id="foodInput" placeholder="输入美食名称" class="food-input">
+                            <button id="addOptionBtn" class="food-btn primary">添加</button>
+                        </div>
+                        <div id="optionsList" class="options-list">
+                            <span class="option-item">火锅 <span class="remove-option">×</span></span>
+                            <span class="option-item">烧烤 <span class="remove-option">×</span></span>
+                            <span class="option-item">麻辣烫 <span class="remove-option">×</span></span>
+                            <span class="option-item">汉堡 <span class="remove-option">×</span></span>
+                            <span class="option-item">面条 <span class="remove-option">×</span></span>
+                            <span class="option-item">米饭 <span class="remove-option">×</span></span>
+                            <span class="option-item">寿司 <span class="remove-option">×</span></span>
+                            <span class="option-item">披萨 <span class="remove-option">×</span></span>
+                            <span class="option-item">炸鸡 <span class="remove-option">×</span></span>
+                            <span class="option-item">拉面 <span class="remove-option">×</span></span>
+                        </div>
+                        <p class="option-hint">当前 10 个选项，最多支持 20 个</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JSON处理tab内容 -->
+            <div id="json-tool" class="tab-content">
+                <div class="json-tool-container">
+                    <header class="json-header">
+                        <h2>JSON 处理</h2>
+                        <p>一键美化、压缩、生成Java Entity的JSON数据处理工具</p>
+                    </header>
+                    
+                    <div class="json-tool-actions">
+                        <button id="formatBtn" class="json-btn primary">格式化(Format)</button>
+                        <button id="minifyBtn" class="json-btn secondary">压缩(Minify)</button>
+                        <button id="generateEntityBtn" class="json-btn secondary">生成Java Entity</button>
+                        <button id="addExampleBtn" class="json-btn secondary">加载示例</button>
+                        <div class="json-tool-right-actions">
+                            <button id="clearBtn" class="json-btn secondary">清空</button>
+                            <button id="copyBtn" class="json-btn primary">复制结果</button>
+                        </div>
+                    </div>
+                    
+                    <div class="json-content">
+                        <div class="json-panel">
+                            <div class="json-panel-header">
+                                <span>INPUT</span>
+                            </div>
+                            <textarea id="jsonInput" class="json-textarea" placeholder="请输入JSON数据..."></textarea>
+                        </div>
+                        
+                        <div class="json-panel">
+                            <div class="json-panel-header">
+                                <span>OUTPUT</span>
+                            </div>
+                            <textarea id="jsonOutput" class="json-textarea" readonly placeholder="结果将显示在这里..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 时间戳处理tab内容 -->
+            <div id="timestamp-tool" class="tab-content">
+                <div class="timestamp-tool-container">
+                    <header class="timestamp-header">
+                        <h2>在线时间戳转换器</h2>
+                        <p>专业的时间戳与日期时间相互转换工具</p>
+                    </header>
+                    
+                    <!-- 当前时间戳 -->
+                    <div class="current-timestamp">
+                        <div class="current-timestamp-header">
+                            <span class="icon">🟢</span>
+                            <span>当前时间戳</span>
+                        </div>
+                        <div class="current-timestamp-content">
+                            <div class="timestamp-item">
+                                <label>毫秒级时间戳</label>
+                                <div class="timestamp-input-group">
+                                    <input type="text" id="currentMilliseconds" readonly>
+                                    <button id="copyCurrentMilliseconds" class="copy-btn">📋</button>
+                                </div>
+                            </div>
+                            <div class="timestamp-item">
+                                <label>秒级时间戳</label>
+                                <div class="timestamp-input-group">
+                                    <input type="text" id="currentSeconds" readonly>
+                                    <button id="copyCurrentSeconds" class="copy-btn">📋</button>
+                                </div>
+                            </div>
+                            <div class="current-date-time">
+                                <input type="text" id="currentDateTime" readonly>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 转换设置 -->
+                    <div class="conversion-settings">
+                        <h3>转换设置</h3>
+                        <p>选择时区和日期格式</p>
+                        <div class="settings-row">
+                            <div class="setting-item">
+                                <label>时区</label>
+                                <select id="timezoneSelect">
+                                    <option value="UTC+8" selected>北京时间 (UTC+8)</option>
+                                    <option value="UTC">UTC</option>
+                                    <option value="UTC+1">巴黎时间 (UTC+1)</option>
+                                    <option value="UTC-5">纽约时间 (UTC-5)</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label>日期格式</label>
+                                <select id="dateFormatSelect">
+                                    <option value="YYYY-MM-DD HH:mm:ss" selected>YYYY-MM-DD HH:mm:ss</option>
+                                    <option value="YYYY/MM/DD HH:mm:ss">YYYY/MM/DD HH:mm:ss</option>
+                                    <option value="DD/MM/YYYY HH:mm:ss">DD/MM/YYYY HH:mm:ss</option>
+                                    <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 转换功能区域 -->
+                    <div class="conversion-tabs">
+                        <button class="conversion-tab active" data-tab="timestamp-to-time">时间戳转时间</button>
+                        <button class="conversion-tab" data-tab="time-to-timestamp">时间转时间戳</button>
+                        <button class="conversion-tab" data-tab="batch-conversion">批量转换</button>
+                    </div>
+                    
+                    <!-- 时间戳转时间 -->
+                    <div id="timestamp-to-time" class="conversion-content active">
+                        <h3>时间戳转时间</h3>
+                        <p>输入时间戳，转换为人类可读的日期时间</p>
+                        <div class="conversion-input-group">
+                            <label>时间戳（支持秒级和毫秒级）</label>
+                            <div class="input-with-button">
+                                <input type="text" id="timestampInput" placeholder="例如：1702468800 或 1702468800000">
+                                <button id="useCurrentTimestamp" class="secondary-btn">使用当前</button>
+                            </div>
+                            <button id="convertToTime" class="primary-btn">转换</button>
+                            <div class="conversion-result">
+                                <textarea id="timeResult" readonly placeholder="转换结果将显示在这里..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 时间转时间戳 -->
+                    <div id="time-to-timestamp" class="conversion-content">
+                        <h3>时间转时间戳</h3>
+                        <p>输入日期时间，转换为时间戳</p>
+                        <div class="conversion-input-group">
+                            <label>日期时间</label>
+                            <div class="input-with-button">
+                                <input type="datetime-local" id="datetimeInput">
+                                <button id="useCurrentDatetime" class="secondary-btn">使用当前</button>
+                            </div>
+                            <button id="convertToTimestamp" class="primary-btn">转换</button>
+                            <div class="conversion-result">
+                                <textarea id="timestampResult" readonly placeholder="转换结果将显示在这里..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 批量转换 -->
+                    <div id="batch-conversion" class="conversion-content">
+                        <h3>批量转换</h3>
+                        <p>支持批量转换时间戳为时间或时间为时间戳</p>
+                        <div class="conversion-input-group">
+                            <label>批量输入（每行一个）</label>
+                            <textarea id="batchInput" placeholder="例如：1702468800\n1702468800000\n2026-01-10 23:47:48"></textarea>
+                            <button id="batchConvert" class="primary-btn">批量转换</button>
+                            <div class="conversion-result">
+                                <textarea id="batchResult" readonly placeholder="转换结果将显示在这里..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 历史记录 -->
+                    <div class="history-section">
+                        <div class="history-header">
+                            <h3>历史记录</h3>
+                            <button id="clearHistory" class="clear-btn">清除记录</button>
+                        </div>
+                        <p class="history-hint">最近的转换记录（最多保留20条）</p>
+                        <div id="timestampHistoryList" class="history-list">
+                            <div class="empty-history">暂无历史记录</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Markdown编辑器tab内容 -->
+            <div id="markdown-editor" class="tab-content">
+                <div class="markdown-editor-container">
+                    <header class="markdown-header">
+                        <div class="markdown-title">
+                            <h2>Markdown 编辑器</h2>
+                        </div>
+                        <div class="markdown-actions">
+                            <button id="exportMd" class="markdown-btn secondary">导出 MD</button>
+                            <button id="exportHtml" class="markdown-btn primary">导出 HTML</button>
+                        </div>
+                    </header>
+                    
+                    <div class="markdown-content">
+                        <div class="markdown-panel">
+                            <div class="markdown-panel-header">
+                                <span>编辑区</span>
+                            </div>
+                            <textarea id="markdownInput" class="markdown-textarea"># 欢迎使用 Markdown 编辑器
+
+## 功能特性
+- 支持 **粗体** 和 *斜体*
+- 支持列表和引用
+- 支持代码高亮
+- 支持表格
+
+## 代码示例
+```javascript
+function hello() {
+    console.log("Hello, World!");
+}
+```
+
+## 表格示例
+| 功能 | 支持 |
+|------|------|
+| 实时预览 | ✅ |
+| 语法高亮 | ✅ |
+| 导出功能 | ✅ |
+
+> 这是一个引用示例
+
+[访问链接](https://example.com)</textarea>
+                        </div>
+                        
+                        <div class="markdown-panel">
+                            <div class="markdown-panel-header">
+                                <span>预览</span>
+                            </div>
+                            <div id="markdownPreview" class="markdown-preview"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </main>
+    </div>
+
+    <!-- 事项添加/编辑模态框 -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">添加事项</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="eventForm">
+                <div class="form-group">
+                    <label for="eventDate">日期</label>
+                    <input type="date" id="eventDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventTitle">标题</label>
+                    <input type="text" id="eventTitle" placeholder="请输入事项标题" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDesc">描述</label>
+                    <textarea id="eventDesc" placeholder="请输入事项描述"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="eventPriority">优先级</label>
+                    <select id="eventPriority">
+                        <option value="low">低</option>
+                        <option value="medium" selected>中</option>
+                        <option value="high">高</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn">取消</button>
+                    <button type="submit" class="save-btn">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
